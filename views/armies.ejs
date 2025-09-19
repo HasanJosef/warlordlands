@@ -1,0 +1,31 @@
+<h2 class="page-title">Armies</h2>
+
+<% if (armies && armies.length > 0) { %>
+  <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+    <% armies.forEach(function(army) { %>
+      <div class="card">
+        <h3 style="margin-bottom: .5rem;">⚔️ <%= army.name %></h3>
+        <p style="margin: 0 0 .5rem 0; color: #7f8c8d;">
+          📍 (<%= army.x_coord %>, <%= army.y_coord %>) · 🏰 <%= army.realm_name %>
+        </p>
+        <h4 style="margin-top: .75rem; border-top: 1px solid rgba(0,0,0,0.06); padding-top: .75rem;">Units</h4>
+        <% const units = (unitsByArmy && unitsByArmy[army.id]) ? unitsByArmy[army.id] : []; %>
+        <% if (units.length === 0) { %>
+          <p style="color:#95a5a6; margin: 0;">No units in this army.</p>
+        <% } else { %>
+          <ul style="margin: .25rem 0 0 1rem; padding: 0;">
+            <% units.forEach(function(u) { %>
+              <li style="margin-bottom: .25rem;">
+                <strong><%= u.name %></strong> — <%= u.unit_class_name %> · HP: <%= u.current_hitpoints %>
+              </li>
+            <% }) %>
+          </ul>
+        <% } %>
+      </div>
+    <% }) %>
+  </div>
+<% } else { %>
+  <div class="card">
+    <p style="margin: 0;">You don't have any armies yet.</p>
+  </div>
+<% } %>

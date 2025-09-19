@@ -363,6 +363,52 @@ app.get('/api/commands/army/:armyId', requireAuth, async (req, res) => {
 
 
 
+// Armies page
+app.get('/armies', requireAuth, async (req, res) => {
+    try {
+        // Fetch player's armies
+        const [armies] = await pool.execute(
+            `SELECT a.id, a.name, a.x_coord, a.y_coord, r.name as realm_name
+             FROM army a
+             JOIN realm r ON a.realm_id = r.id
+             WHERE r.player_id = ?
+             ORDER BY a.created_at DESC`,
+            [req.session.playerId]
+        );
+
+        // Fetch units grouped by army
+        let unitsByArmy = {};
+        if (armies.length > 0) {
+            const armyIds = armies.map(a => a.id);
+            const placeholders = armyIds.map(() => '?').join(',');
+            const [units] = await pool.execute(
+                `SELECT u.id, u.name, u.current_hitpoints, u.army_id,
+                        uc.name AS unit_class_name
+                 FROM unit u
+                 JOIN unit_classes uc ON u.unit_class_id = uc.id
+                 WHERE u.army_id IN (${placeholders})
+                 ORDER BY u.created_at DESC`,
+                armyIds
+            );
+
+            units.forEach(u => {
+                if (!unitsByArmy[u.army_id]) unitsByArmy[u.army_id] = [];
+                unitsByArmy[u.army_id].push(u);
+            });
+        }
+
+        res.render('armies', {
+            playerName: req.session.playerName,
+            playerNick: req.session.playerNick,
+            armies,
+            unitsByArmy
+        });
+    } catch (error) {
+        console.error('Armies page error:', error);
+        res.status(500).send('Server error');
+    }
+});
+
 // Start server
 async function startServer() {
     await initializeDatabase();
