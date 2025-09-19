@@ -40,7 +40,7 @@ CREATE TABLE commands (
     INDEX idx_player_turn (player_id, game_turn_id),
     INDEX idx_army_turn (army_id, game_turn_id),
     INDEX idx_turn_status (game_turn_id, status)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Add some sample commands for testing (optional)
 -- INSERT INTO commands (player_id, army_id, game_turn_id, command_type, command_data) VALUES

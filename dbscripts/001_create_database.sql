@@ -7,7 +7,7 @@ DROP DATABASE IF EXISTS warlordlands;
 -- Create database with proper character encoding
 CREATE DATABASE warlordlands
     CHARACTER SET = 'utf8mb4'
-    COLLATE = 'utf8mb4_uca1400_ai_ci';
+    COLLATE = 'utf8mb4_general_ci';
 
 -- Create a dedicated user for the application
 -- Note: Replace 'your_password' with a secure password in production
@@ -35,7 +35,7 @@ CREATE TABLE player (
     -- Indexes for better query performance
     INDEX idx_nick (nick),
     INDEX idx_email (email)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Create users table (admin users)
 CREATE TABLE users (
@@ -50,7 +50,7 @@ CREATE TABLE users (
     -- Indexes for better query performance
     INDEX idx_nick (nick),
     INDEX idx_email (email)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Create realm table
 CREATE TABLE realm (
@@ -70,19 +70,19 @@ CREATE TABLE realm (
     UNIQUE INDEX idx_realm_name (name),
     -- Index for foreign key lookups
     INDEX idx_player_id (player_id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Create unit_type table
 CREATE TABLE unit_type (
     type VARCHAR(50) PRIMARY KEY,
     description TEXT NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Create keywords table
 CREATE TABLE keywords (
     keyword VARCHAR(50) PRIMARY KEY,
     description TEXT NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Create terrain_types table
 CREATE TABLE terrain_types (
@@ -90,7 +90,7 @@ CREATE TABLE terrain_types (
     description TEXT NOT NULL,
     movement_cost INT NOT NULL DEFAULT 1,
     defence_bonus INT NOT NULL DEFAULT 0
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Create map table
 CREATE TABLE map (
@@ -119,7 +119,7 @@ CREATE TABLE map (
     -- Indexes for better query performance
     INDEX idx_terrain_type (terrain_type),
     INDEX idx_realm_id (realm_id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Create unit_classes table
 CREATE TABLE unit_classes (
@@ -144,7 +144,7 @@ CREATE TABLE unit_classes (
     -- Indexes for better query performance
     INDEX idx_unit_type (unit_type),
     INDEX idx_name (name)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Create unit_classes_keywords junction table for many-to-many relationship
 CREATE TABLE unit_classes_keywords (
@@ -163,7 +163,7 @@ CREATE TABLE unit_classes_keywords (
         REFERENCES keywords(keyword)
         ON DELETE CASCADE
         ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Create army table
 CREATE TABLE army (
@@ -186,7 +186,7 @@ CREATE TABLE army (
     -- Indexes for better query performance
     INDEX idx_realm_id (realm_id),
     INDEX idx_coordinates (x_coord, y_coord)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Create unit table
 CREATE TABLE unit (
@@ -223,7 +223,7 @@ CREATE TABLE unit (
     INDEX idx_realm_id (realm_id),
     INDEX idx_unit_class_id (unit_class_id),
     INDEX idx_army_id (army_id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Create game_turns table
 CREATE TABLE game_turns (
@@ -248,4 +248,4 @@ CREATE TABLE game_turns (
     INDEX idx_start_time (start_time),
     INDEX idx_end_time (end_time),
     INDEX idx_command_deadline (command_deadline)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci; 
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci; 
