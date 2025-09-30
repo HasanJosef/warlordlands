@@ -1,0 +1,43 @@
+<div class="main-content">
+  <h2>⚔️ Your Armies</h2>
+  <p style="color: #7f8c8d; margin-bottom: 2rem;">
+    Command your armies and lead them to victory across the realm!
+  </p>
+
+  <% if (armies && armies.length > 0) { %>
+    <h3 style="margin-bottom: 1.5rem; color: #2c3e50;">List of Armies</h3>
+    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+      <% armies.forEach(function(army) { %>
+        <div class="card">
+          <h3 style="margin-bottom: .5rem;">⚔️ <%= army.name %></h3>
+          <p style="margin: 0 0 .5rem 0; color: #7f8c8d;">
+            📍 Location: (<%= army.x_coord %>, <%= army.y_coord %>)
+          </p>
+          <p style="margin: 0 0 1rem 0; color: #7f8c8d;">
+            🏰 Realm: <%= army.realm_name %>
+          </p>
+          
+          <h4 style="margin-top: .75rem; border-top: 2px solid #3498db; padding-top: .75rem; color: #2c3e50;">Units in this Army</h4>
+          <% const units = (unitsByArmy && unitsByArmy[army.id]) ? unitsByArmy[army.id] : []; %>
+          <% if (units.length === 0) { %>
+            <p style="color:#95a5a6; margin: 0;">No units in this army.</p>
+          <% } else { %>
+            <ul style="margin: .5rem 0 0 1.25rem; padding: 0; list-style-type: disc;">
+              <% units.forEach(function(u) { %>
+                <li style="margin-bottom: .5rem; color: #2c3e50;">
+                  <strong><%= u.name %></strong> — <%= u.unit_class_name %>
+                  <br>
+                  <span style="color: #7f8c8d; font-size: 0.9rem;">HP: <%= u.current_hitpoints %></span>
+                </li>
+              <% }) %>
+            </ul>
+          <% } %>
+        </div>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <div class="card">
+      <p style="margin: 0; color: #7f8c8d;">You don't have any armies yet. Start building your forces to conquer the realm!</p>
+    </div>
+  <% } %>
+</div>
